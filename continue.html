@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Continue to your next stage | Starke Foundry</title>
+<style>
+  :root { --ink:#1b1d22; --muted:#5d6370; --line:#d9dce2; --bg:#fbfaf7; --accent:#7a5c2e; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width:620px; margin:0 auto; padding:48px 20px; }
+  h1 { font-size:28px; font-weight:normal; margin:0 0 12px; }
+  p { margin:0 0 14px; } .muted { color:var(--muted); font-size:15px; }
+  label { display:block; margin:18px 0 6px; font-family:system-ui, sans-serif; font-size:14px; }
+  select, button { font:15px system-ui, sans-serif; padding:10px 14px; border-radius:6px; border:1px solid var(--line); }
+  button { background:var(--accent); color:#fff; border-color:var(--accent); cursor:pointer; margin-top:18px; }
+  button:disabled { opacity:.5; cursor:default; }
+  #msg { margin-top:18px; font-family:system-ui, sans-serif; font-size:15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Continue to your next stage</h1>
+  <p>This link is for a founder already in Starke Foundry. It applies for your next stage with the sponsored place Ethan
+     Starke's office invited you to. Starke Foundry decides the application independently, as it decides every admission.</p>
+  <p class="muted">New to Starke Foundry? Use the same link on <a href="apply.html">the application page</a> instead.</p>
+  <div id="signin" hidden>
+    <p>Sign in to your member area first, then open this link again. Your link is kept in this tab until then.</p>
+  </div>
+  <div id="form" hidden>
+    <label for="stage">The stage you are applying for</label>
+    <select id="stage"><option value="Builder">Builder</option><option value="Sovereign">Sovereign</option></select>
+    <div><button id="go" type="button">Apply for this stage</button></div>
+  </div>
+  <p id="msg" role="status"></p>
+</main>
+<script>
+(function () {
+  // P71 r2 (ECR-WORK-0030 H-C1). The sponsored-place claim is read from the fragment only, kept in this tab's session
+  // storage until sent, removed from the address bar, and sent with the application. It is never logged.
+  var EP = (document.querySelector('meta[name="foundry-functions"]') || {}).content || "https://dxkmdjdkwmarifzelakr.supabase.co/functions/v1/";
+  var SESSION_KEY = "sb-dxkmdjdkwmarifzelakr-auth-token"; // the member area's Supabase session (release: confirm against live source)
+  function claim() {
+    var m = /(?:^|[#&])sponsor=([A-Za-z0-9_-]{43})(?:&|$)/.exec(location.hash || "");
+    if (m) { try { sessionStorage.setItem("fsp", m[1]); } catch (_) {} try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {} return m[1]; }
+    try { return sessionStorage.getItem("fsp") || ""; } catch (_) { return ""; }
+  }
+  function token() { try { var s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); return (s && (s.access_token || (s.currentSession && s.currentSession.access_token))) || ""; } catch (_) { return ""; } }
+  var c = claim(), t = token(), msg = document.getElementById("msg");
+  if (!c) { msg.textContent = "This page needs the sponsored-place link from Ethan Starke's office invitation."; return; }
+  if (!t) { document.getElementById("signin").hidden = false; return; }
+  document.getElementById("form").hidden = false;
+  document.getElementById("go").addEventListener("click", function () {
+    var b = this; b.disabled = true; msg.textContent = "Sending...";
+    fetch(EP + "foundry-stage-apply", { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + t },
+      body: JSON.stringify({ stage: document.getElementById("stage").value, sponsorClaim: c }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (x.ok) { try { sessionStorage.removeItem("fsp"); } catch (_) {} msg.textContent = "Your application is sent. Starke Foundry will be in touch with its decision."; }
+        else { b.disabled = false; msg.textContent = (x.j && x.j.error) || "That did not work. Try again in a moment."; }
+      })
+      .catch(function () { b.disabled = false; msg.textContent = "That did not work. Try again in a moment."; });
+  });
+})();
+</script>
+</body>
+</html>
