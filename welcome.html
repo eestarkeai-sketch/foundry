@@ -1,168 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How Foundry Works — Starke Foundry</title>
-<link rel="canonical" href="https://starkefoundry.com/welcome.html">
-<meta name="description" content="How Starke Foundry works: the arc, the weekly rhythm, the rules, your coach, your books, the gates, and the summit.">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Starke Foundry</title>
+<link rel="canonical" href="https://starkefoundry.com/">
+<meta name="description" content="Starke Foundry is updating its programs. Applications are closed for now." />
+<link rel="icon" type="image/png" href="/shield_mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
 <style>
-:root{--bg:#0d0b0a;--panel:#161311;--panel2:#1d1917;--line:#2a2523;--ink:#f3ede6;--dim:#b8afa5;--faint:#8a807a;--ember:#e8763a;--gold:#c9a24a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65}
-.wrap{max-width:760px;margin:0 auto;padding:56px 22px 96px}
-.brand{text-align:center;margin-bottom:14px}
-.brand .k{font-size:11px;letter-spacing:.34em;color:var(--ember);font-weight:700}
-.brand h1{font-family:Georgia,'Times New Roman',serif;font-size:30px;letter-spacing:.12em;margin:6px 0 0;font-weight:600}
-.brand h1 span{color:var(--ember)}
-.doc-title{font-family:Georgia,serif;font-size:26px;text-align:center;margin:0 0 6px}
-.sub{text-align:center;color:var(--dim);font-size:15px;margin:0 0 34px}
-.step{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:20px 22px;margin:16px 0}
-.step h2{font-family:Georgia,serif;font-size:19px;color:var(--gold);margin:0 0 8px;display:flex;align-items:center;gap:10px}
-.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ember);color:#140d08;font-size:13px;font-weight:800;flex:none}
-.step p{margin:0;color:var(--ink)}
-.step p+p{margin-top:8px}
-strong{color:#fff}
-a{color:#f0a35e;text-decoration:none}
-a:hover{text-decoration:underline}
-.cta{text-align:center;margin:38px 0 8px}
-.btn{display:inline-block;background:var(--ember);color:#140d08;font-weight:700;padding:13px 26px;border-radius:10px;letter-spacing:.02em}
-.foot{color:var(--faint);font-size:12.5px;line-height:1.6;border-top:1px solid var(--line);margin-top:44px;padding-top:20px}
-.foot a{color:var(--dim)}
-.back{display:inline-block;margin-bottom:22px;color:var(--dim);font-size:13px}
-.lede{color:var(--dim);text-align:center;max-width:620px;margin:0 auto 30px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:#050403}
+body{color:#f2ece3;font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:18px;line-height:1.65;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:760px;width:100%;margin:0 auto;padding:72px 32px}
+img{height:132px;width:auto;align-self:flex-start;margin-bottom:44px}
+.brand{font-size:12px;letter-spacing:.34em;text-transform:uppercase;font-weight:600;color:#ffa23c;margin-bottom:22px}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(36px,6vw,62px);line-height:1.08;letter-spacing:-.015em;margin-bottom:26px;text-wrap:balance}
+p{color:#b9b0a3;max-width:56ch;margin-bottom:16px}
+a{color:#ffa23c}
+a:focus-visible{outline:2px solid #ffa23c;outline-offset:4px}
+.go{display:inline-block;margin-top:22px;border:1px solid rgba(255,255,255,.28);color:#f2ece3;text-decoration:none;padding:14px 26px;font-size:14px;font-weight:600;align-self:flex-start}
+.go:hover{border-color:#ff6a1a;color:#ffa23c}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:24px 32px;font-size:14px;color:#8f8678;display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+footer a{color:#a49b8e}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<style id="sfx-chrome">
-.sfx-nav{position:sticky;top:0;z-index:9000;background:rgba(5,4,3,0.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06);font-family:'Inter',system-ui,-apple-system,sans-serif}
-.sfx-nav *{box-sizing:border-box}
-.sfx-nav-in{display:flex;align-items:center;justify-content:space-between;height:78px;max-width:1180px;margin:0 auto;padding:0 40px}
-.sfx-brand{display:flex;align-items:center;gap:13px;text-decoration:none}
-.sfx-brand img{height:32px;width:auto;display:block;opacity:.9}
-.sfx-brand .wm{font-size:13px;letter-spacing:0.34em;color:#f2ece3;font-weight:600}
-.sfx-links{display:flex;gap:34px;align-items:center}
-.sfx-links a{font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;color:#a49b8e;text-decoration:none;transition:color .3s}
-.sfx-links a:hover{color:#f2ece3}
-.sfx-links a.enter{border:1px solid rgba(255,255,255,0.2);padding:9px 18px;color:#f2ece3;border-radius:1px}
-.sfx-links a.enter:hover{border-color:#ff6a1a;color:#ffa23c}
-.sfx-toggle{display:none;background:none;border:0;cursor:pointer;width:30px;height:22px;position:relative;padding:0}
-.sfx-toggle span{display:block;height:2px;width:100%;background:#f2ece3;border-radius:2px;position:absolute;left:0;transition:.25s}
-.sfx-toggle span:nth-child(1){top:0}.sfx-toggle span:nth-child(2){top:10px}.sfx-toggle span:nth-child(3){top:20px}
-.sfx-toggle.open span:nth-child(1){top:10px;transform:rotate(45deg)}
-.sfx-toggle.open span:nth-child(2){opacity:0}
-.sfx-toggle.open span:nth-child(3){top:10px;transform:rotate(-45deg)}
-@media(max-width:860px){
-  .sfx-toggle{display:block}
-  .sfx-links{position:absolute;top:78px;left:0;right:0;background:rgba(5,4,3,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06);flex-direction:column;gap:0;align-items:stretch;padding:8px 0;display:none}
-  .sfx-links.open{display:flex}
-  .sfx-links a:not(.enter){padding:14px 40px;font-size:14px}
-  .sfx-links a.enter{margin:12px 40px;text-align:center}
-}
-.sfx-foot{border-top:1px solid rgba(255,255,255,0.06);background:#050403;padding:64px 0 40px;font-family:'Inter',system-ui,-apple-system,sans-serif}
-.sfx-foot *{box-sizing:border-box}
-.sfx-foot-in{max-width:1180px;margin:0 auto;padding:0 40px}
-.sfx-foot-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px}
-.sfx-foot-brand{display:flex;align-items:center;gap:12px}
-.sfx-foot-brand img{height:30px;width:auto}
-.sfx-foot-brand span{font-size:14px;letter-spacing:0.2em;text-transform:uppercase;color:#f2ece3;font-weight:600}
-.sfx-foot-tag{margin-top:16px;max-width:38ch;line-height:1.6;font-size:14px;color:#6b6358}
-.sfx-foot h5{font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:#ffa23c;font-weight:600;margin-bottom:16px}
-.sfx-foot-col a{display:block;color:#a49b8e;font-size:14px;margin-bottom:11px;text-decoration:none;letter-spacing:0.01em}
-.sfx-foot-col a:hover{color:#ffa23c}
-.sfx-foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.06);color:#6b6358;font-size:12.5px;letter-spacing:0.04em}
-@media(max-width:760px){.sfx-foot-cols{grid-template-columns:1fr 1fr}.sfx-foot-brand-col{grid-column:1/-1}}
-@media(max-width:460px){.sfx-foot-cols{grid-template-columns:1fr}}
-</style>
-<link rel="icon" type="image/png" href="/shield_mark.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Starke Foundry">
-<meta property="og:title" content="How Foundry Works — Starke Foundry">
-<meta property="og:description" content="How Starke Foundry works: the arc, the weekly rhythm, the rules, your coach, your books, the gates, and the summit.">
-<meta property="og:url" content="https://starkefoundry.com/welcome.html">
-<meta property="og:image" content="https://starkefoundry.com/shield_mark.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How Foundry Works — Starke Foundry">
-<meta name="twitter:description" content="How Starke Foundry works: the arc, the weekly rhythm, the rules, your coach, your books, the gates, and the summit.">
-<meta name="twitter:image" content="https://starkefoundry.com/shield_mark.png">
-<style id="foundry-focus">:focus-visible{outline:2px solid #ffa23c;outline-offset:2px;border-radius:3px}a:focus-visible,button:focus-visible{outline-offset:3px}</style>
 </head>
 <body>
-<nav class="sfx-nav"><div class="sfx-nav-in">
-  <a class="sfx-brand" href="/index.html"><img src="/shield_mark.png" alt="Starke Foundry" /><span class="wm">STARKE&nbsp;&nbsp;FOUNDRY</span></a>
-  <button class="sfx-toggle" id="sfxToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  <div class="sfx-links" id="sfxLinks"><a href="/index.html#method">Method</a> <a href="/index.html#programs">Programs</a> <a href="/index.html#ethan">Ethan</a> <a href="/welcome.html">How It Works</a> <a href="/coaches.html">The Bench</a> <a href="/faq.html">FAQ</a> <a href="/my-foundry.html">Sign In</a> <a class="enter" href="/apply.html">Apply</a></div>
-</div></nav>
-
-<div class="wrap">
-  <a class="back" href="/">&larr; Starke Foundry</a>
-  <div class="brand"><div class="k">STARKE</div><h1>FO<span>U</span>NDRY</h1></div>
-  <div class="doc-title">How Foundry Works</div>
-  <p class="sub">The short version, so nothing surprises you later.</p>
-
-  <p class="lede">Foundry builds the founder before the company. It&rsquo;s demanding by design &mdash; the pressure is where the building happens. Here&rsquo;s exactly how the arc runs.</p>
-
-  <div class="step">
-    <h2><span class="num">1</span>The arc</h2>
-    <p>Three stages &mdash; <strong>Seeker</strong>, <strong>Builder</strong>, <strong>Sovereign</strong> &mdash; over about <strong>45 weeks</strong>, 15 weeks each. You enter at the stage where your proven capability actually ends, not where your ambition starts. Placement comes from your application, and it&rsquo;s final once set.</p>
-  </div>
-
-  <div class="step">
-    <h2><span class="num">2</span>The weekly rhythm</h2>
-    <p>A new week opens every <strong>Monday</strong>. Read the week&rsquo;s material, do the deliverable, and bring it to your coaching session. Finish a week &mdash; view the material <em>and</em> submit the deliverable &mdash; to unlock the next one.</p>
-  </div>
-
-  <div class="step">
-    <h2><span class="num">3</span>The rules (and why)</h2>
-    <p>The schedule is <strong>fixed and doesn&rsquo;t pause</strong>. Missed weeks don&rsquo;t roll over, and fees aren&rsquo;t refundable. This isn&rsquo;t strictness for its own sake &mdash; a real founder operates under a real clock, and the program mirrors that on purpose. If you want a course to dabble in, this isn&rsquo;t it.</p>
-  </div>
-
-  <div class="step">
-    <h2><span class="num">4</span>Your coach</h2>
-    <p>You&rsquo;re matched with a vetted coach and meet <strong>one hour every week</strong>. That hour is for pressure-testing real work, not catching up on the reading &mdash; come prepared. Sessions are recorded and transcribed so you and your coach can focus on the conversation, not note-taking.</p>
-  </div>
-
-  <div class="step">
-    <h2><span class="num">5</span>Your books</h2>
-    <p>Books come to you by stage as part of the work, in print or as audiobooks, your choice. A few titles that aren&rsquo;t published yet are provided as <strong>readings inside the portal</strong>, which you can also download as an ebook for your own reading.</p>
-  </div>
-
-  <div class="step">
-    <h2><span class="num">6</span>The gates</h2>
-    <p>You advance by <strong>clearing the bar, not by time served</strong>. Each stage ends with a Velocity Test measured against a clear rubric; Ethan reviews the evidence and signs off on every gate personally.</p>
-  </div>
-
-  <div class="step">
-    <h2><span class="num">7</span>The summit</h2>
-    <p>Finish the arc and meet the standard, and you earn an <strong>evidence-based certificate signed by Ethan Starke</strong> and a place on the public registry of certified founders (you can opt out).</p>
-  </div>
-
-  <div class="step">
-    <h2><span class="num">8</span>Support &amp; conduct</h2>
-    <p>Message us any time in the portal &mdash; we reply within a business day. Treat coaches and fellow founders with respect, and keep what others share in confidence. That&rsquo;s the whole code.</p>
-  </div>
-
-  <div class="cta"><a class="btn" href="/apply.html">Apply</a></div>
-
-  <div class="foot">
-    Starke Foundry is a development program, not a guarantee of results. Individual outcomes vary based on your own effort and circumstances.
-  </div>
-</div>
-
-
-<footer class="sfx-foot"><div class="sfx-foot-in">
-  <div class="sfx-foot-cols">
-    <div class="sfx-foot-brand-col">
-      <div class="sfx-foot-brand"><img src="/shield_mark.png" alt="Starke Foundry" /><span>Starke Foundry</span></div>
-      <div class="sfx-foot-tag">An identity-first founder incubator led by Ethan Starke. We build the founder before the company.</div>
-    </div>
-    <div class="sfx-foot-col"><h5>Program</h5><a href="/index.html#method">The Method</a><a href="/index.html#programs">Programs</a><a href="/coaches.html">The Bench</a><a href="/apply.html">Apply</a></div>
-    <div class="sfx-foot-col"><h5>Foundry</h5><a href="/faq.html">FAQ</a><a href="/my-foundry.html">Member Sign In</a><a href="https://calendly.com/ethan-starke/foundry-request-a-call" target="_blank" rel="noopener">Request a call</a></div>
-    <div class="sfx-foot-col"><h5>Legal</h5><a href="/terms.html">Terms &amp; Conditions</a><a href="/privacy.html">Privacy Policy</a></div>
-  </div>
-  <div class="sfx-foot-base"><span>&copy; 2026 Starke Foundry. All rights reserved.</span><span>By application. Foundry chooses its founders.</span></div>
-</div></footer>
-<script>(function(){var t=document.getElementById('sfxToggle'),l=document.getElementById('sfxLinks');if(!t||!l)return;t.addEventListener('click',function(){var o=l.classList.toggle('open');t.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');});Array.prototype.forEach.call(l.querySelectorAll('a'),function(a){a.addEventListener('click',function(){l.classList.remove('open');t.classList.remove('open');t.setAttribute('aria-expanded','false');});});})();</script>
+<main>
+<img src="/shield_mark.png" alt="" />
+<div class="brand">Starke Foundry</div>
+<h1>We are updating our programs.</h1>
+<p>Applications are closed while we do. The new programs will be announced here.</p>
+<p>If you are a founder in Starke Foundry, your portal is open as usual. Questions: <a href="mailto:hello@starkefoundry.com">hello@starkefoundry.com</a>.</p>
+<a class="go" href="/my-foundry.html">Founder sign in</a>
+</main>
+<footer><span>&copy; 2026 Starke Foundry</span><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></footer>
 </body>
 </html>

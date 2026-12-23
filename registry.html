@@ -3,170 +3,39 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Registry &middot; Starke Foundry</title>
-<link rel="canonical" href="https://starkefoundry.com/registry.html">
-<meta name="description" content="The public registry of Starke Foundry certificate holders. Every founder who cleared the final gate, verifiable by credential ID." />
+<title>Starke Foundry</title>
+<link rel="canonical" href="https://starkefoundry.com/">
+<meta name="description" content="Starke Foundry is updating its programs. Applications are closed for now." />
+<link rel="icon" type="image/png" href="/shield_mark.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="icon" type="image/png" href="/shield_mark.png" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
 <style>
-  :root{
-    --ink:#0a0908;--panel:#15120e;--panel2:#1b1712;--line:rgba(255,255,255,0.09);
-    --paper:#f4efe7;--dim:#b7ad9e;--faint:#8a8072;--ember:#ff6a1a;--ember2:#ff9d2e;--ok:#5fce8f;--gold:#e9c98a;
-    --serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,Segoe UI,Arial,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(10,9,8,0.72);border-bottom:1px solid var(--line)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:62px;max-width:1000px;margin:0 auto;padding:0 22px}
-  .brandlock{display:flex;align-items:center;gap:10px}
-  .brandmark{height:34px}
-  .bw-s{font-size:9px;letter-spacing:0.36em;color:var(--ember2);font-weight:600;display:block}
-  .bw-f{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:0.16em}
-  .bw-f b{color:var(--ember)}
-  .nav-back{font-size:13.5px;color:var(--dim)}
-  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
-  header{padding:56px 0 8px}
-  .eyebrow{font-size:12px;letter-spacing:0.32em;text-transform:uppercase;color:var(--ember2);font-weight:600}
-  header h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,5vw,44px);margin:10px 0 12px;letter-spacing:-0.01em}
-  header p{color:var(--dim);max-width:66ch}
-  .verify{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 22px;margin:30px 0 10px}
-  .verify .vh{font-family:var(--serif);font-size:19px;margin-bottom:4px}
-  .verify .vs{color:var(--faint);font-size:13.5px;margin-bottom:14px}
-  .vrow{display:flex;gap:10px;flex-wrap:wrap}
-  .vrow input{flex:1;min-width:200px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--paper);font-family:var(--sans);font-size:15px;padding:12px 14px}
-  .vrow input:focus{outline:none;border-color:var(--ember)}
-  .btn{font-family:var(--sans);font-weight:600;font-size:15px;padding:12px 22px;border-radius:3px;cursor:pointer;border:none;background:linear-gradient(92deg,var(--ember),var(--ember2));color:#180c03}
-  .vout{margin-top:14px;font-size:15px;min-height:22px}
-  .vout.ok{color:var(--ok)} .vout.no{color:var(--faint)}
-  .vout b{color:var(--paper)}
-  .sec{margin:40px 0 60px}
-  .sec .sh{font-family:var(--serif);font-size:22px;margin-bottom:4px}
-  .sec .ss{color:var(--faint);font-size:14px;margin-bottom:18px}
-  #tablewrap{overflow-x:auto}
-  table{width:100%;border-collapse:collapse}
-  th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);font-size:14.5px}
-  th{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--faint);font-weight:600}
-  td.id{font-family:var(--serif);color:var(--gold)}
-  td .stg{color:var(--ember2)}
-  .empty{border:1px dashed rgba(255,255,255,0.14);border-radius:12px;padding:44px 26px;text-align:center;background:linear-gradient(180deg,rgba(255,106,26,0.05),transparent)}
-  .empty .es{font-family:var(--serif);font-size:20px;margin-bottom:8px}
-  .empty .ed{color:var(--dim);max-width:52ch;margin:0 auto;font-size:15px}
-  .note{color:var(--faint);font-size:13px;margin-top:16px;line-height:1.6}
-  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--faint);font-size:13px;text-align:center}
-  footer a{color:var(--ember2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:#050403}
+body{color:#f2ece3;font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:18px;line-height:1.65;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:760px;width:100%;margin:0 auto;padding:72px 32px}
+img{height:132px;width:auto;align-self:flex-start;margin-bottom:44px}
+.brand{font-size:12px;letter-spacing:.34em;text-transform:uppercase;font-weight:600;color:#ffa23c;margin-bottom:22px}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(36px,6vw,62px);line-height:1.08;letter-spacing:-.015em;margin-bottom:26px;text-wrap:balance}
+p{color:#b9b0a3;max-width:56ch;margin-bottom:16px}
+a{color:#ffa23c}
+a:focus-visible{outline:2px solid #ffa23c;outline-offset:4px}
+.go{display:inline-block;margin-top:22px;border:1px solid rgba(255,255,255,.28);color:#f2ece3;text-decoration:none;padding:14px 26px;font-size:14px;font-weight:600;align-self:flex-start}
+.go:hover{border-color:#ff6a1a;color:#ffa23c}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:24px 32px;font-size:14px;color:#8f8678;display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+footer a{color:#a49b8e}
 </style>
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Starke Foundry">
-<meta property="og:title" content="The Registry · Starke Foundry">
-<meta property="og:description" content="The public registry of Starke Foundry certificate holders. Every founder who cleared the final gate, verifiable by credential ID.">
-<meta property="og:url" content="https://starkefoundry.com/registry.html">
-<meta property="og:image" content="https://starkefoundry.com/shield_mark.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Registry · Starke Foundry">
-<meta name="twitter:description" content="The public registry of Starke Foundry certificate holders. Every founder who cleared the final gate, verifiable by credential ID.">
-<meta name="twitter:image" content="https://starkefoundry.com/shield_mark.png">
 </head>
 <body>
-<nav>
-  <div class="nav-in">
-    <a class="brandlock" href="/">
-      <img class="brandmark" src="/shield_mark.png" alt="Starke Foundry" onerror="this.style.display='none'" />
-      <span><span class="bw-s">STARKE</span><span class="bw-f">FO<b>U</b>NDRY</span></span>
-    </a>
-    <a class="nav-back" href="/">&#8249; Back to site</a>
-  </div>
-</nav>
-
-<div class="wrap">
-<header>
-  <div class="eyebrow">The public registry</div>
-  <h1>Every founder who cleared the gate.</h1>
-  <p>The Foundry certificate is conferred on one thing: clearing the final gate. There is no separate exam and no cap on how many earn it; the gate is the standard, and the standard is the scarcity. Each certificate is recorded here, in public, and can be verified by anyone who holds its credential ID.</p>
-</header>
-
-<div class="verify">
-  <div class="vh">Verify a certificate</div>
-  <div class="vs">Enter a credential ID, for example SF-0001, to confirm it is genuine.</div>
-  <div class="vrow">
-    <input type="text" id="vid" placeholder="Credential ID" autocomplete="off" />
-    <button class="btn" id="vbtn">Verify</button>
-  </div>
-  <div class="vout no" id="vout"></div>
-</div>
-
-<div class="sec">
-  <div class="sh">The register</div>
-  <div class="ss">Listed in the order founders cleared the summit.</div>
-  <div id="tablewrap"></div>
-</div>
-</div>
-
-<footer>
-  Starke Foundry &middot; Builds the founder before the company. &middot; <a href="/">starkefoundry.com</a>
-</footer>
-
-<script>
-(function(){
-  // The register. Each entry: {id, name, stage, date}. Loaded live from the public-registry function.
-  var HOLDERS = [];
-  var REG_URL = "https://dxkmdjdkwmarifzelakr.supabase.co/functions/v1/public-registry";
-  function esc(x){ return String(x==null?"":x).replace(/[&<>"]/g,function(c){return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c];}); }
-  // Curriculum v2 stage credentials carry an outcome label (Direction, Enterprise, Stewardship); v1 shows the stage as before.
-  // C1: the approved credential name (for example "Foundry Seeker \u2014 Direction") when the registry carries it.
-  function summit(h){ return (h.generation||1) >= 2 ? (h.headline ? esc(h.headline) : (esc(h.label)+' &middot; '+esc(h.stage))) : esc(h.stage); }
-
-  function render(){
-    var wrap = document.getElementById("tablewrap");
-    if(!HOLDERS.length){
-      wrap.innerHTML =
-        '<div class="empty"><div class="es">The registry opens with the first founder to clear the summit.</div>'+
-        '<div class="ed">No certificate has been conferred yet. When the first founder clears the final gate, their name and credential ID appear here, permanently and in public.</div></div>'+
-        '<div class="note">Foundry does not pad this list. An empty registry is the honest state of a young forge, and it is worth more than a padded one.</div>';
-      return;
-    }
-    var rows = HOLDERS.map(function(h){
-      return '<tr><td class="id">'+esc(h.id)+'</td><td>'+esc(h.name)+'</td><td><span class="stg">'+summit(h)+'</span></td><td>'+esc(h.date)+'</td></tr>';
-    }).join("");
-    wrap.innerHTML = '<table><thead><tr><th>Credential ID</th><th>Founder</th><th>Summit</th><th>Conferred</th></tr></thead><tbody>'+rows+'</tbody></table>';
-  }
-
-  function verify(raw){
-    var out = document.getElementById("vout");
-    var q = (raw||"").trim().toUpperCase();
-    if(!q){ out.className="vout no"; out.textContent="Enter a credential ID above."; return; }
-    var hit = HOLDERS.filter(function(h){ return h.id.toUpperCase()===q; })[0];
-    if(hit){
-      out.className="vout ok";
-      out.innerHTML = (hit.generation||1) >= 2
-        ? "Genuine. <b>"+esc(hit.name)+"</b> holds "+(hit.headline ? esc(hit.headline) : ("the "+esc(hit.label)+" credential for the "+esc(hit.stage)+" stage"))+", conferred "+esc(hit.date)+"."+(hit.body ? '<div style="margin-top:8px;font-size:14px;line-height:1.55">'+esc(hit.body)+'</div>' : "")
-        : "Genuine. <b>"+esc(hit.name)+"</b> cleared the "+esc(hit.stage)+" and was certified on "+esc(hit.date)+".";
-    } else {
-      out.className="vout no";
-      out.innerHTML = "No certificate with the ID <b>"+esc(q)+"</b> is on the registry. If you were handed one bearing this ID, treat it with suspicion.";
-    }
-  }
-
-  document.getElementById("vbtn").addEventListener("click", function(){ verify(document.getElementById("vid").value); });
-  document.getElementById("vid").addEventListener("keydown", function(e){ if(e.key==="Enter") verify(this.value); });
-
-  var pid = new URLSearchParams(location.search).get("id");
-
-  function afterLoad(){
-    render();
-    if(pid){ document.getElementById("vid").value = pid; verify(pid); }
-  }
-
-  render(); // paint the honest empty state immediately
-  fetch(REG_URL, { headers: { "Accept": "application/json" } })
-    .then(function(r){ return r.json(); })
-    .then(function(d){ if(d && Array.isArray(d.holders)) HOLDERS = d.holders; afterLoad(); })
-    .catch(function(){ afterLoad(); });
-})();
-</script>
-
-<script id="foundry-a11y">try{document.querySelectorAll("input,select,textarea").forEach(function(el){if(el.type==="hidden")return;var named=el.getAttribute("aria-label")||el.getAttribute("aria-labelledby")||(el.id&&document.querySelector('label[for="'+el.id+'"]'))||el.closest("label");if(!named){var lbl=el.placeholder||el.getAttribute("title")||el.name||"";if(lbl)el.setAttribute("aria-label",lbl);}});}catch(e){}</script>
+<main>
+<img src="/shield_mark.png" alt="" />
+<div class="brand">Starke Foundry</div>
+<h1>We are updating our programs.</h1>
+<p>Applications are closed while we do. The new programs will be announced here.</p>
+<p>If you are a founder in Starke Foundry, your portal is open as usual. Questions: <a href="mailto:hello@starkefoundry.com">hello@starkefoundry.com</a>.</p>
+<a class="go" href="/my-foundry.html">Founder sign in</a>
+</main>
+<footer><span>&copy; 2026 Starke Foundry</span><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></footer>
 </body>
 </html>
