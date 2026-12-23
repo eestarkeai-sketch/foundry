@@ -3,77 +3,38 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex, nofollow" />
-<title>Your Session — Starke Foundry</title>
-<link type="text/css" rel="stylesheet" href="https://source.zoom.us/3.1.6/css/bootstrap.css" />
-<link type="text/css" rel="stylesheet" href="https://source.zoom.us/3.1.6/css/react-select.css" />
+<title>Starke Foundry</title>
+<link rel="canonical" href="https://starkefoundry.com/">
+<meta name="description" content="Starke Foundry is updating its programs. Applications are closed for now." />
+<link rel="icon" type="image/png" href="/shield_mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
 <style>
-  html,body{margin:0;height:100%}
-  #foundry-loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0d0b0a;color:#f3ede6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;z-index:2}
-  #foundry-loading .k{font-size:11px;letter-spacing:.34em;color:#e8763a;font-weight:700}
-  #foundry-loading h1{font-family:Georgia,serif;font-size:26px;letter-spacing:.1em;margin:6px 0 14px}
-  #foundry-loading h1 span{color:#e8763a}
-  #foundry-loading p{color:#b8afa5;font-size:15px;max-width:460px;text-align:center;line-height:1.6}
-  .spin{width:26px;height:26px;border:3px solid #2a2523;border-top-color:#e8763a;border-radius:50%;animation:sp 1s linear infinite;margin-bottom:18px}
-  @keyframes sp{to{transform:rotate(360deg)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:#050403}
+body{color:#f2ece3;font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:18px;line-height:1.65;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:760px;width:100%;margin:0 auto;padding:72px 32px}
+img{height:132px;width:auto;align-self:flex-start;margin-bottom:44px}
+.brand{font-size:12px;letter-spacing:.34em;text-transform:uppercase;font-weight:600;color:#ffa23c;margin-bottom:22px}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(36px,6vw,62px);line-height:1.08;letter-spacing:-.015em;margin-bottom:26px;text-wrap:balance}
+p{color:#b9b0a3;max-width:56ch;margin-bottom:16px}
+a{color:#ffa23c}
+a:focus-visible{outline:2px solid #ffa23c;outline-offset:4px}
+.go{display:inline-block;margin-top:22px;border:1px solid rgba(255,255,255,.28);color:#f2ece3;text-decoration:none;padding:14px 26px;font-size:14px;font-weight:600;align-self:flex-start}
+.go:hover{border-color:#ff6a1a;color:#ffa23c}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:24px 32px;font-size:14px;color:#8f8678;display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+footer a{color:#a49b8e}
 </style>
 </head>
 <body>
-<div id="foundry-loading">
-  <div class="spin"></div>
-  <div class="k">STARKE FOUNDRY</div>
-  <h1>FO<span>U</span>NDRY</h1>
-  <p id="msg">Connecting you to your coaching session&hellip;</p>
-</div>
-
-<script src="https://source.zoom.us/3.1.6/lib/vendor/react.min.js"></script>
-<script src="https://source.zoom.us/3.1.6/lib/vendor/react-dom.min.js"></script>
-<script src="https://source.zoom.us/3.1.6/lib/vendor/redux.min.js"></script>
-<script src="https://source.zoom.us/3.1.6/lib/vendor/redux-thunk.min.js"></script>
-<script src="https://source.zoom.us/3.1.6/lib/vendor/lodash.min.js"></script>
-<script src="https://source.zoom.us/3.1.6/zoom-meeting-3.1.6.min.js"></script>
-<script>
-(function(){
-  function qp(k){ try{ return new URLSearchParams(location.search).get(k) || ""; }catch(e){ return ""; } }
-  function msg(t,err){ var el=document.getElementById("msg"); if(el){ el.innerHTML=t; if(err) el.style.color="#e8763a"; } var sp=document.querySelector(".spin"); if(sp&&err) sp.style.display="none"; }
-  var mn = qp("mn").replace(/\D/g,"");
-  var pwd = qp("pwd");
-  var name = qp("name") || "Foundry Member";
-  var leave = qp("leave") || "https://starkefoundry.com/";
-  if(!mn){ msg("This session link is missing its meeting number. Please use the link from your portal.", true); return; }
-  if(typeof ZoomMtg === "undefined"){ msg("Could not load the meeting client. Check your connection and refresh.", true); return; }
-
-  fetch("https://dxkmdjdkwmarifzelakr.supabase.co/functions/v1/zoom-sig", {
-    method: "POST",
-    cache: "no-store",
-    body: JSON.stringify({ meetingNumber: mn })
-  })
-  .then(function(r){ return r.json(); })
-  .then(function(d){
-    if(!d || !d.signature){ throw new Error((d && d.error) || "no signature returned"); }
-    ZoomMtg.preLoadWasm();
-    ZoomMtg.prepareWebSDK();
-    ZoomMtg.init({
-      leaveUrl: leave,
-      patchJsMedia: true,
-      disableCORP: !window.crossOriginIsolated,
-      success: function(){
-        var l=document.getElementById("foundry-loading"); if(l) l.style.display="none";
-        ZoomMtg.join({
-          sdkKey: d.sdkKey,
-          signature: d.signature,
-          meetingNumber: mn,
-          userName: name,
-          passWord: pwd,
-          success: function(){},
-          error: function(e){ var l=document.getElementById("foundry-loading"); if(l) l.style.display="flex"; msg("Could not join the session. It may not have started yet, or the number is wrong.", true); }
-        });
-      },
-      error: function(e){ msg("The meeting client failed to start. Please refresh and try again.", true); }
-    });
-  })
-  .catch(function(e){ msg("We couldn't start your session right now. Please try again shortly.", true); });
-})();
-</script>
+<main>
+<img src="/shield_mark.png" alt="" />
+<div class="brand">Starke Foundry</div>
+<h1>We are updating our programs.</h1>
+<p>Applications are closed while we do. The new programs will be announced here.</p>
+<p>Questions: <a href="mailto:hello@starkefoundry.com">hello@starkefoundry.com</a>.</p>
+</main>
+<footer><span>&copy; 2026 Starke Foundry</span><a href="/privacy.html">Privacy</a></footer>
 </body>
 </html>
