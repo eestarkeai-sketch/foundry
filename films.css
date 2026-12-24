@@ -1,0 +1,47 @@
+/* Films, December 2026 */
+.hero .cols.live{grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:56px}
+.live h1{font-size:clamp(46px,6.3vw,80px)}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:8.5%;row-gap:8.5%;width:100%;aspect-ratio:1;align-content:space-between;justify-self:end}
+.people>*{display:block;aspect-ratio:1;width:100%;border-radius:50%;overflow:hidden;border:0;padding:0;background:#8E8C86;position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.people button{cursor:pointer}
+.people button:hover,.people button:focus-visible{transform:scale(1.09);z-index:2}
+.people video,.people img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.people .you{background:var(--fire)}
+.film{position:relative;display:block;width:100%;background:#0B0C0E;overflow:hidden;border:0;padding:0;cursor:pointer;color:#fff;text-align:left;font:inherit}
+.film video,.film img{display:block;width:100%;height:100%;object-fit:cover}
+.film.band{aspect-ratio:16/9;max-height:92vh}
+.film .go{position:absolute;left:0;right:0;bottom:0;padding:clamp(22px,4vw,56px);display:flex;align-items:center;gap:22px;font:600 clamp(20px,2.4vw,32px)/1.15 var(--sans);letter-spacing:-.018em;background:linear-gradient(transparent,rgba(8,9,11,.78))}
+.film .go small{display:block;font:400 17px/1.4 var(--sans);letter-spacing:0;color:#D6D4CD;margin-top:4px}
+.film .go i{flex:none;width:clamp(60px,6vw,84px);aspect-ratio:1;border-radius:50%;background:var(--fire);display:grid;place-items:center;transition:transform .3s}
+.film .go i:after{content:"";border-left:clamp(17px,1.7vw,24px) solid #fff;border-top:clamp(11px,1.1vw,15px) solid transparent;border-bottom:clamp(11px,1.1vw,15px) solid transparent;margin-left:6px}
+.film:hover .go i{transform:scale(1.08)}
+.film:focus-visible{outline:3px solid var(--fire);outline-offset:3px}
+div.film{cursor:default}
+.film.band.on video{object-fit:contain}
+section.reel{padding:0;border:0!important;background:#0B0C0E}
+section.reel+section{border-top:0!important}
+.who{font-size:16px;color:var(--iron);padding-top:14px}
+section.inpage{padding-top:0;border-top:0!important}
+.inpage .film{aspect-ratio:16/9;border-radius:10px}
+.three .clip{aspect-ratio:16/10;overflow:hidden;margin:-20px 0 22px;background:#0B0C0E}
+.three .clip video{width:100%;height:100%;object-fit:cover;display:block}
+.three.withclips>div{border-top:0}
+dialog.one{border:0;padding:0;margin:auto;width:min(1120px,94vw);background:#0B0C0E;color:#fff;border-radius:10px;overflow:hidden}
+dialog.one::backdrop{background:rgba(12,13,15,.86)}
+dialog.one video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+dialog.one .say{padding:26px clamp(20px,3vw,36px) 30px;display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap}
+dialog.one p{font:600 clamp(24px,3vw,38px)/1.12 var(--sans);letter-spacing:-.022em;max-width:20ch;text-wrap:balance}
+dialog.one .acts{margin:0}
+dialog.one .btn{background:#fff;color:var(--ink)}dialog.one .btn:hover{background:#E9E7E0}
+dialog.one .btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}dialog.one .btn.line:hover{background:#24272D}
+dialog.one a:focus-visible,dialog.one button:focus-visible{outline-color:#fff}
+@media(max-width:880px){.hero .cols.live{grid-template-columns:1fr;gap:36px}.people{max-width:420px;justify-self:start;order:0}.film.band{aspect-ratio:4/3;max-height:none}.film.band .go{padding:18px 22px;gap:16px}.film.band.on{aspect-ratio:16/9}.inpage .film{border-radius:0;margin:0 -22px;width:calc(100% + 44px)}.inpage button.film{aspect-ratio:4/5}.three .clip{margin-top:0}}
+@media(prefers-reduced-motion:reduce){.people>*,.film .go i{transition:none}}
+
+.pic{position:relative;background:#0B0C0E}
+.big{position:absolute;top:16px;right:16px;min-height:44px;padding:10px 18px;border:0;border-radius:22px;background:rgba(12,13,15,.72);color:#fff;font:600 16px/1.2 var(--sans);cursor:pointer}
+.big:hover{background:#0B0C0E}
+.big:focus-visible{outline:2px solid #fff;outline-offset:2px}
+:fullscreen{background:#000}
+.film:fullscreen{max-height:none;aspect-ratio:auto;border-radius:0;margin:0;width:100%;height:100%}
+.film:fullscreen video,.pic:fullscreen video{width:100%;height:100%;object-fit:contain;aspect-ratio:auto}
