@@ -40,16 +40,17 @@ document.querySelectorAll('.self').forEach(function(box){
   });
   label();
 });
-// the eight people behind the dots
-var dlg=document.querySelector('dialog.one');
-if(dlg){var dv=dlg.querySelector('video'),dp=dlg.querySelector('p'),da=dlg.querySelector('a.btn');
+// every dot plays the whole film, from the start and with sound
+var dlg=document.querySelector('dialog.whole');
+if(dlg&&dlg.showModal){var dv=dlg.querySelector('video'),root=document.documentElement;
   document.querySelectorAll('.people button').forEach(function(b){b.addEventListener('click',function(){
-    dv.src='films/'+b.dataset.clip+'.mp4';dp.textContent=b.dataset.say;da.href=b.dataset.to+'.html';da.textContent='See the '+b.dataset.to.charAt(0).toUpperCase()+b.dataset.to.slice(1)+' program';
-    dlg.showModal();if(!still){var p=dv.play();if(p)p.catch(function(){})}else dv.controls=true})});
-  big(dlg.querySelector('.pic'),dv);
-  function shut(){dlg.close()}
-  dlg.querySelector('.shut').addEventListener('click',shut);
-  dlg.addEventListener('click',function(e){if(e.target===dlg)shut()});
-  dlg.addEventListener('close',function(){dv.pause()});
+    if(!dv.src)dv.src='films/'+dv.dataset.film+(small?'-720':'-1080')+'.mp4';
+    loops.forEach(function(v){v.pause()});b.focus();root.style.overflow='hidden';dlg.showModal();
+    try{dv.currentTime=0}catch(e){}var p=dv.play();if(p)p.catch(function(){});
+  })});
+  dlg.querySelector('.shut').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  dv.addEventListener('ended',function(){function shut(){dlg.close()}if(document.fullscreenElement)document.exitFullscreen().then(shut,shut);else shut()});
+  dlg.addEventListener('close',function(){dv.pause();root.style.overflow='';if(!still)loops.forEach(function(v){var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)start(v)})});
 }
 })();
