@@ -19,12 +19,27 @@ function big(box,v){
   });
   box.appendChild(f);
 }
-// a film: press once, it plays with sound in the same place
-document.querySelectorAll('button.film').forEach(function(b){b.addEventListener('click',function(){
-  var d=document.createElement('div');d.className=b.className+' on';
-  var v=document.createElement('video');v.controls=true;v.playsInline=true;v.autoplay=true;v.poster=b.dataset.poster;v.setAttribute('aria-label',b.dataset.name);
-  v.src='films/'+b.dataset.film+(small?'-720':'-1080')+'.mp4';d.appendChild(v);big(d,v);b.replaceWith(d);v.focus();var p=v.play();if(p)p.catch(function(){});
-})});
+// the whole film runs by itself without sound while it is on the screen
+var save=navigator.connection&&navigator.connection.saveData;
+document.querySelectorAll('.self').forEach(function(box){
+  var b=box.querySelector('button.film'),q=b.querySelector('video'),hold=box.querySelector('.hold'),src='films/'+q.dataset.self+(small?'-720':'-1080')+'.mp4',seen=false,held=still||save,on=null;
+  function go(){if(on)return;if(held||!seen){q.pause();return}if(!q.src)q.src=src;var p=q.play();if(p)p.catch(function(){})}
+  function label(){hold.hidden=!!on;hold.lastChild.textContent=held?'Play':'Pause';hold.classList.toggle('off',!!held);hold.setAttribute('aria-label',(held?'Play':'Pause')+' the film without sound')}
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting});go()},{threshold:.35}).observe(box);else{seen=true;go()}
+  hold.addEventListener('click',function(){held=!held;label();go()});
+  // press once: from the start, with sound, in the same place. At the end it goes back to the silent film
+  b.addEventListener('click',function(){
+    q.pause();
+    var d=document.createElement('div');d.className=b.className+' on';on=d;label();
+    var v=document.createElement('video');v.controls=true;v.playsInline=true;v.autoplay=true;v.poster=b.dataset.poster;v.setAttribute('aria-label',b.dataset.name);
+    v.src=src;d.appendChild(v);big(d,v);b.replaceWith(d);v.focus();var p=v.play();if(p)p.catch(function(){});
+    v.addEventListener('ended',function(){
+      function back(){if(!on)return;on=null;d.replaceWith(b);if(q.src)q.currentTime=0;label();go()}
+      if(document.fullscreenElement){document.exitFullscreen().then(back,back)}else back();
+    });
+  });
+  label();
+});
 // the eight people behind the dots
 var dlg=document.querySelector('dialog.one');
 if(dlg){var dv=dlg.querySelector('video'),dp=dlg.querySelector('p'),da=dlg.querySelector('a.btn');

@@ -45,3 +45,20 @@ dialog.one a:focus-visible,dialog.one button:focus-visible{outline-color:#fff}
 :fullscreen{background:#000}
 .film:fullscreen{max-height:none;aspect-ratio:auto;border-radius:0;margin:0;width:100%;height:100%}
 .film:fullscreen video,.pic:fullscreen video{width:100%;height:100%;object-fit:contain;aspect-ratio:auto}
+
+/* the whole film runs by itself, silent; one press gives it sound. Two small round buttons, words on hover */
+.self{position:relative}
+.self button.film video{object-fit:contain}
+.self button.film .go{top:auto;left:auto;right:16px;bottom:16px;padding:0;gap:0;background:none;font:600 16px/1.2 var(--sans);letter-spacing:0}
+.self .go i,.hold{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;border:0}
+.self .go i:after{content:none}
+.hold{position:absolute;right:70px;bottom:16px;background:rgba(12,13,15,.72);cursor:pointer;transition:transform .3s}
+.hold:hover{background:#0B0C0E;transform:scale(1.08)}.hold[hidden]{display:none}
+.self .go>span,.hold>span{position:absolute;right:0;bottom:54px;white-space:nowrap;padding:8px 14px;border-radius:18px;background:rgba(12,13,15,.86);color:#fff;font:600 16px/1.2 var(--sans);opacity:0;pointer-events:none;transition:opacity .2s}
+.self .go small{display:inline;font:400 16px/1.2 var(--sans);margin:0 0 0 8px}
+.film:hover .go>span,.film:focus-visible .go>span,.hold:hover>span,.hold:focus-visible>span{opacity:1}
+.hold .pl,.hold.off .pa{display:none}.hold.off .pl{display:inline}
+.hold:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:880px){.self .film.band,.inpage .self button.film{aspect-ratio:16/9}.self button.film .go{padding:0;right:8px;bottom:8px}.hold{right:50px;bottom:8px}.self .go i,.hold{width:34px;height:34px}.self .go svg,.hold svg{width:17px;height:17px}.hold:before{content:"";position:absolute;inset:-6px -4px}.inpage .self{margin:0 -22px}.inpage .self .film{margin:0;width:100%}}
+@media(hover:none){.film:hover .go>span,.hold:hover>span{opacity:0}}
+@media(prefers-reduced-motion:reduce){.hold,.self .go>span,.hold>span{transition:none}}
