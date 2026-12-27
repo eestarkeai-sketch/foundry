@@ -96,3 +96,25 @@ footer.site .bar>span:last-child{display:flex;flex-wrap:wrap;gap:6px 22px}
 @media(max-width:880px){.wrap{padding:0 22px}.hero .cols,.two,.two.photo,.three{grid-template-columns:1fr}.hero .cols{gap:40px}.two{gap:36px}.hero img.dots{max-width:190px;justify-self:start;order:-1}.facts{grid-template-columns:1fr 1fr}.week{grid-template-columns:1fr;gap:8px}.bar{min-height:76px}.brand img{height:30px}header.top nav.main{display:none}.menu{display:block}.menu summary{list-style:none;cursor:pointer;font-weight:600;font-size:17px;padding:12px 0}.menu summary::-webkit-details-marker{display:none}.menu nav{position:absolute;left:0;right:0;top:100%;background:var(--page);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 22px 16px}footer.site a{display:inline-flex;align-items:center;min-height:44px}footer.site .bar>span:last-child{gap:0 22px}.menu nav a{display:block;padding:11px 0;font-size:20px;font-weight:500;text-decoration:none}}
 @media(max-width:480px){.facts{grid-template-columns:1fr}.price{padding:26px 22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 27 December 2026: hamburger and site map */
+.menu summary svg{display:block}.menu summary path{transition:transform .2s,opacity .2s;transform-origin:12px 12px}
+.menu[open] .l1{transform:translateY(6px) rotate(45deg)}.menu[open] .l2{opacity:0}.menu[open] .l3{transform:translateY(-6px) rotate(-45deg)}
+h2[id]{scroll-margin-top:32px}
+footer.site{padding:20px 0 22px;font-size:15px}
+.tree{display:flex;align-items:flex-start;gap:0 clamp(16px,2.2vw,30px)}
+.tree details{position:relative}
+.tree summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:34px;font-weight:600;color:var(--ink);white-space:nowrap}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary svg{transition:transform .2s;color:var(--iron)}.tree [open]>summary svg{transform:rotate(180deg)}
+.tree ul{list-style:none;position:absolute;left:0;top:34px}
+.tree li{position:relative;padding-left:20px;white-space:nowrap}
+.tree li:before{content:"";position:absolute;left:3px;top:0;width:10px;height:16px;border-left:1px solid var(--field);border-bottom:1px solid var(--field)}
+.tree li:not(:last-child):after{content:"";position:absolute;left:3px;top:0;bottom:0;border-left:1px solid var(--field)}
+.tree a{color:var(--iron);text-decoration:none;display:flex;align-items:center;min-height:32px}
+.tree a:hover,.tree summary:hover{color:var(--ink);text-decoration:underline}
+.tree .ends{margin-left:auto;display:flex;gap:0 clamp(14px,1.6vw,22px)}.tree .ends a{min-height:34px}
+.tree:has(details[open]){padding-bottom:70px}.tree:has(details[open] li:nth-child(3)){padding-bottom:102px}
+footer.site p{font-size:14px;line-height:1.45;margin-top:6px}
+@media(max-width:880px){.menu summary{padding:8px;margin-right:-8px}footer.site{padding:12px 0 20px}.tree,.tree:has(details[open]),.tree:has(details[open] li:nth-child(3)){display:grid;grid-template-columns:1fr 1fr;gap:0 20px;padding-bottom:0}.tree summary,.tree a,.tree .ends a{min-height:44px}.tree ul{position:static;padding-bottom:8px}.tree li{white-space:normal;line-height:1.25}.tree li:before{height:22px}.tree .ends{grid-column:1/-1;margin:0;gap:0 22px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.menu summary path,.tree summary svg{transition:none}}
